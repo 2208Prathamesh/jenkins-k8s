@@ -20,7 +20,9 @@ pipeline {
         stage('Deploy') {
             steps {
                 bat 'minikube image load web-app:%BUILD_NUMBER%'
-                bat 'powershell -NoProfile -Command "(Get-Content deployment.yaml) -replace ''web-app:latest'', ''web-app:%BUILD_NUMBER%'' | Set-Content deployment.yaml"'
+
+                bat '''powershell -NoProfile -Command "(Get-Content deployment.yaml) -replace 'web-app:latest', 'web-app:%BUILD_NUMBER%' | Set-Content deployment.yaml"'''
+
                 bat 'kubectl apply -f deployment.yaml'
                 bat 'kubectl apply -f service.yaml'
                 bat 'kubectl rollout status deployment/web-app'
@@ -28,4 +30,3 @@ pipeline {
         }
     }
 }
-
