@@ -2,20 +2,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: web-app
+  name: nginx-deployment
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: web-app
+      app: nginx
   template:
     metadata:
       labels:
-        app: web-app
+        app: nginx
     spec:
       containers:
-        - name: web
-          image: web-app:latest
-          imagePullPolicy: Never
+        - name: nginx
+          image: nginx:alpine
           ports:
             - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
